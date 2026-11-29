@@ -1,4 +1,6 @@
+from _hermes_fts import messages_fts
 import _scope_off  # noqa: F401  (the provider uses the default memory in any folder)
+import _full_view  # noqa: F401  (the viewer shows level 4 here: these read the whole text)
 import calendar
 import contextlib
 import importlib.util
@@ -458,6 +460,7 @@ def state_db(path, sessions, usage, secret=SECRET):
                "handoff_platform TEXT, handoff_error TEXT)")
     db.execute("CREATE TABLE messages (id INTEGER PRIMARY KEY, session_id TEXT, role TEXT, content TEXT, tool_calls TEXT, "
                "api_content TEXT, timestamp REAL)")
+    messages_fts(db)
     db.execute("CREATE TABLE session_model_usage (session_id TEXT, model TEXT, billing_provider TEXT, billing_base_url TEXT, "
                "billing_mode TEXT, task TEXT, api_call_count INTEGER, input_tokens INTEGER, output_tokens INTEGER, "
                "cache_read_tokens INTEGER, cache_write_tokens INTEGER, reasoning_tokens INTEGER, estimated_cost_usd REAL, "
@@ -1723,6 +1726,24 @@ class CalendarApiTest(CalendarData):
         walk = next(s for s in self.open().calendar()["sessions"] if s["sid"] == "walk")
         self.assertEqual((walk["t1"] - walk["t0"]) / 60, 80)
 
+    def test_a_future_state_db_stamp_does_not_stretch_an_idle_chat_across_days(self):
+        """A maintenance pass that stamps ended_at on every old session must not draw a 13-day gap as one band."""
+        with tempfile.TemporaryDirectory() as home:
+            p = BreadcrumbsProvider()
+            p.initialize("old", hermes_home=home, platform="cli", agent_context="primary")
+            p.clock = lambda: local(3, 9, 0)
+            p.sync_turn("an early question", "an early answer", session_id="old")
+            p.shutdown()
+            root = os.path.join(home, "breadcrumbs")
+            state_db(os.path.join(home, "state.db"),
+                     [{"id": "old", "parent": None, "how": "cli", "t0": local(3, 9, 0),
+                       "t1": local(16, 9, 0), "last": None}], [])
+            v = view.View(root)
+            self.addCleanup(v.close)
+            got = v.calendar()["sessions"][0]
+            # Its own index says the chat ran at 09:00 on the 3rd: a 13-day stamped end is not activity.
+            self.assertEqual((got["t0"], got["t1"]), (local(3, 9, 0), local(3, 9, 0)))
+
     def test_a_chat_that_state_db_lacks_takes_the_time_of_its_first_and_last_turn(self):
         self.p.clock = lambda: local(6, 8, 0)
         self.p.sync_turn("an early question", "an early reply", session_id="solo")
@@ -2072,7 +2093,7 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(sorted(view.API), ["/api/ace", "/api/context", "/api/crumb", "/api/find", "/api/graph",
                                             "/api/path", "/api/session", "/api/trail", "/api/venn"])
         # the explorer's own routes (the Measures panel, the calendar layout): the dashboard table (tests/test_dashboard.py) is not changed by them
-        self.assertEqual(sorted(view.EXPLORER_API), ["/api/calendar", "/api/changes", "/api/harness", "/api/measures", "/api/measures/labels", "/api/qr", "/api/settings", "/api/where"])
+        self.assertEqual(sorted(view.EXPLORER_API), ["/api/calendar", "/api/changes", "/api/disclosure", "/api/harness", "/api/measures", "/api/measures/labels", "/api/qr", "/api/settings", "/api/where"])
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,11 +1,10 @@
-> The films, pictures and the site of the hackathon entry are not in this repository (the plugin is 14 files; the
-> media was 73 MB). They stay in [hermes-breadcrumb-plugin](https://github.com/breadcrumbs-agency/hermes-breadcrumb-plugin)
-> at the commit that the links below name.
+> The films, pictures and the site of the hackathon entry are in `doc/` and `docs/` of this repository, at the commit
+> that the links below name. No release bundle carries them (the plugin is 14 files; the media was 73 MB).
 
-![breadcrumbs: every memory has an address](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/doc/img/hero.png)
+![breadcrumbs: every memory has an address](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/doc/img/hero.png)
 
 
-Concepts here: [ /hermes-breadcrumb-plugin](https://breadcrumbs-agency.github.io/hermes-breadcrumb-plugin/)
+Concepts here: [ /breadcrumbs-hermes](https://breadcrumbs-agency.github.io/breadcrumbs-hermes/)
 
 # breadcrumbs
 
@@ -46,7 +45,7 @@ exact text. A higher level never removes a word.
 
 `[EVENT] crumb_find → crumb("ffbd6e15", 1) → THE ANSWER NAMES ITS SOURCE`
 
-![A Hermes chat: the model calls crumb_find, then crumb, and names its source](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/run-chat.gif)
+![A Hermes chat: the model calls crumb_find, then crumb, and names its source](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/run-chat.gif)
 
 A real Hermes chat on the demo memory. The model recalls 6 memories, calls `crumb_find`, calls `crumb` at level 1,
 and gives the exact words with their source: crumb `ffbd6e15`. Nobody wrote its words.
@@ -55,7 +54,7 @@ and gives the exact words with their source: crumb `ffbd6e15`. Nobody wrote its 
 
 `[ZOOM] MAP → SESSION → CARD → LEVEL 0.5: EACH WORD THAT STAYS KEEPS ITS PLACE`
 
-![The explorer goes from the map of sessions to one card, and the card changes its level](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/run-explorer.gif)
+![The explorer goes from the map of sessions to one card, and the card changes its level](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/run-explorer.gif)
 
 The plugin's own page for Hermes Desktop, on the demo store: the map of all sessions, then one session, then one
 card. The card goes from level 1 to level 0.5, and each word that stays keeps its place.
@@ -64,7 +63,7 @@ card. The card goes from level 1 to level 0.5, and each word that stays keeps it
 
 `[ACE] TARGET 80K HELD · THE LAYER DOES NOT CHANGE BETWEEN FOLDS · THE PROMPT CACHE HOLDS`
 
-![The Size panel: the request climbs to its target and folds 18 times](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/run-window.gif)
+![The Size panel: the request climbs to its target and folds 18 times](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/run-window.gif)
 
 The Size panel of a real chat of 118 requests. The chat holds 270k tokens. The request that goes out is 78k, under
 its target of 80k. Each red dot is a fold, and no model writes a fold. Between folds the layer does not change, so
@@ -74,27 +73,17 @@ the prompt cache holds.
 
 `[HIVE] 16 AT ONE TIME · ABOUT 1,900 REQUESTS · ABOUT 100 FOLDS · 91.5% OF THE INPUT FROM THE CACHE`
 
-![38 Hermes sessions on their real clock, with a dot for each fold](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/run-takedown.gif)
+![38 Hermes sessions on their real clock, with a dot for each fold](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/run-takedown.gif)
 
 This entry was built this way. Each bar is one Hermes session (Sonnet 5.5) on its real clock, 16 at one time. Each
 dot is a fold of that session's context. In all: about 1,900 model requests, about 100 folds, and 91.5% of the
 input tokens from the cache. The numbers come from the session table and the ACE log; no text of a chat is shown.
 
-## FIVE CHILD AGENTS, ONE PARENT, ZERO BAD BLOCKS!
-
-`[IPFS] CHILD → CAR → CID → IMPORT · THE SAME ROOT ID IN BOTH STORES · VERIFY: 0 BAD`
-
-![The terminal of the run: each child's session becomes a CAR file with a CID, and the parent imports it](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/run-family.gif)
-
-A lead agent and five child agents on the demo profile. The session of each child leaves as one CAR file with a
-CID. The parent imports it and holds the same root id, and `verify` finds 0 bad blocks. The lead's answer cites an
-id from each of the five.
-
 ## THREE PROGRAMS, ONE LINE ID, NO LOCK WAIT!
 
 `[SYNC] CLAUDE CODE · OPENCODE · HERMES → LINE 12 = 1721f9ac IN EVERY STORE · 0.110 ms OF LOCKS IN ALL`
 
-![Three panes: Claude Code, OpenCode and Hermes hold the same line id](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/run-panes.gif)
+![Three panes: Claude Code, OpenCode and Hermes hold the same line id](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/run-panes.gif)
 
 Claude Code, OpenCode and Hermes read one file, each with its own tool, each into its own store. Line 12 has the id
 `1721f9ac` in all three stores, and no pane waited for a lock: 0.110 ms in total. The adapters for the two other
@@ -130,7 +119,7 @@ switches a Hermes profile.
 Bold is the best of the five systems. The floor is plain SQLite FTS5 with no stemmer: it is faster and smaller,
 and it finds less. The full rows, with the install column, are in "What is measured" below.
 
-[![To Scale: each bar at its true ratio. Click for the full film with sound.](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/to-scale.gif)](https://breadcrumbs-agency.github.io/hermes-breadcrumb-plugin/film/to-scale.mp4)
+[![To Scale: each bar at its true ratio. Click for the full film with sound.](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/to-scale.gif)](https://breadcrumbs-agency.github.io/breadcrumbs-hermes/film/to-scale.mp4)
 
 **To Scale** (65 seconds). The picture plays 12 seconds of it: click it for the full film with sound. Each bar is on
 one linear axis with zero at the left, at its true ratio. Benchmark scores are a demonstration. They are
@@ -138,41 +127,41 @@ preliminary, and they vary during the hackathon.
 
 ## MORE FILMS!
 
-<a href="https://www.youtube.com/watch?v=a05N4Ju2-DM"><img src="https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/one-tool-two-parts.jpg" width="440" alt="One Tool, Two Parts"></a>
+<a href="https://www.youtube.com/watch?v=a05N4Ju2-DM"><img src="https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/one-tool-two-parts.jpg" width="440" alt="One Tool, Two Parts"></a>
 
 **One Tool, Two Parts**: `crumb_find` and `crumb`, live on a demo memory.
 [The First Explorer](https://www.youtube.com/watch?v=D3Mdd_eLjn8) is the earliest film of the explorer.
 
 ## LOOK CLOSER!
 
-![What the model saw in one session, turn by turn](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/doc/img/context.png)
+![What the model saw in one session, turn by turn](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/doc/img/context.png)
 
 1. Each bar is one copy of a crumb in the model's context, from the event that added it to the next compress. Blue is recall, teal is find, amber is open, grey is the session's own turns. A paler bar is a lower level.
 2. The red dashed line is a compress event (event 5, the sixth dot). The context was compacted, so each copy that was open ends there.
 3. The dashed ring is a cut. In turn 4, event 11 (the last dot) wanted 741 B of text. The turn budget (1,124 B) cut it to 243 B.
 4. The Venn shows the context at event 4 (the fifth dot). The area of a set is its bytes: found 1,316 B, recalled 1,046 B, opened 997 B. Found and recalled share 6 crumbs.
 
-![9 sessions on one map. A line joins two that share a cue word.](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/doc/img/map.png)
+![9 sessions on one map. A line joins two that share a cue word.](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/doc/img/map.png)
 
 1. Each card is one session: its name, its address (a crumb id) and its size in tokens.
 2. A dashed teal line joins two sessions that share a cue word. The word is the label: derailleur, oolong.
 3. The yellow halo marks the session in focus. Here it is today, the one live session; the other eight are past sessions.
 
-![bc d98e0bf6 at level 0, 0.5 and 1. The words that stay do not move.](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/doc/img/zoom.png)
+![bc d98e0bf6 at level 0, 0.5 and 1. The words that stay do not move.](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/doc/img/zoom.png)
 
 1. Level 0 is a handle: one line with the id, the kind, the first words of the text and its size, 31 tokens.
 2. Level 0.5 shows the most distinct words. Each … is a gap, and each word keeps the place that it has at level 1.
 3. Level 1 is the exact bytes of the text. Each word of level 0.5 is here, in the same place.
 
-![One hard task. 38 agents. 110 minutes.](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/doc/img/takedown.png)
+![One hard task. 38 agents. 110 minutes.](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/doc/img/takedown.png)
 
 1. Each bar is one Hermes session (Sonnet 5.5) that worked on this entry on the evening of Nov 10 2026, on its real clock.
 2. Each dot is one fold of that session's context by the breadcrumbs context engine. No model call makes a fold.
 3. The numbers come from the session table and the ACE log of the build profile: numbers only, no text of a chat.
 
-![The explorer goes from all sessions to one line](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/loop-dive.gif)
+![The explorer goes from all sessions to one line](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/loop-dive.gif)
 
-![One crumb changes its level](https://raw.githubusercontent.com/breadcrumbs-agency/hermes-breadcrumb-plugin/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/loop-zoom.gif)
+![One crumb changes its level](https://raw.githubusercontent.com/breadcrumbs-agency/breadcrumbs-hermes/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/docs/media/loop-zoom.gif)
 
 ## Five facts, and what follows from each
 
@@ -196,7 +185,7 @@ python3 -m breadcrumbs --home /tmp/bc-demo/breadcrumbs verify                   
 python3 -m breadcrumbs --home /tmp/bc-demo/breadcrumbs serve --open             # the explorer, read-only
 ```
 
-[doc/DEMO.md](https://github.com/breadcrumbs-agency/hermes-breadcrumb-plugin/blob/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/doc/DEMO.md) tells what the explorer shows. To see your own Hermes sessions, install the plugin
+[doc/DEMO.md](https://github.com/breadcrumbs-agency/breadcrumbs-hermes/blob/e98ac8f963abdc1de65d70474c2fc4dadb34a8e9/doc/DEMO.md) tells what the explorer shows. To see your own Hermes sessions, install the plugin
 (the next section) and backfill a profile. The backfill reads `state.db` read-only.
 
 ```sh
@@ -465,7 +454,7 @@ by ACE's estimate. The estimate read at most 5.9% under the model's count on a l
 | `budget_max` | 2,000 | 1 or more |  | The largest recall budget that the controller sets, in tokens. |
 | `overflow_low` | 0.02 | 0 to 1 |  | The controller raises the budget when fewer turns than this share overflow. |
 | `overflow_high` | 0.05 | 0 to 1 |  | The controller lowers the budget when more turns than this share overflow. |
-| `family` | false | true or false |  | After a delegation, the provider reads the child's session rows from state.db (read-only), writes them to the child's own store (the folder children/ID of the breadcrumbs folder), and exports them there as a CAR file. It then imports the CAR into the profile's own store as private crumbs. When the result of delegate_task holds the entry of the child, it adds the handle of the child's session to that entry. Off: nothing is read, nothing is written and no result changes. |
+| `family` | false | true or false |  | After a delegation, the provider reads the child's session rows from state.db (read-only) and adds the child's session to the profile's store as private crumbs that point at those rows (no text is copied). When the result of delegate_task holds the entry of the child, it adds the handle of the child's session to that entry. Off: nothing is read, nothing is written and no result changes. |
 | `update_ms` | 2,000 | 200 to 60000 | `BREADCRUMBS_UPDATE_MS` | The interval in milliseconds at which the live viewers (the explorer page of /viz) poll the store: the map, the context and the trail; the measures poll at three times it. Read from the top level of config.json and from the environment. A value of a 'models' entry is not used here. |
 | `live` | true | true or false | `BREADCRUMBS_LIVE` | Whether the live viewers (the explorer page of /viz) ask the store every update_ms which of its data changed (its index, its logs, this chat's config) and reload only that part. Off: the page loads once and reloads by hand. Read from the top level of config.json and from the environment, as update_ms is. |
 | `takeover` | true | true or false | `BREADCRUMBS_TAKEOVER` | Whether the plugin takes over the context of a Hermes profile whose memory provider it is: when it loads and context.engine is unset or Hermes's own compressor, it selects itself (ACE folds the context, Hermes's own compaction stands down) and turns off the Hermes compaction extras that overlap it (idle compaction, proactive pruning, prepared summaries, native Responses compaction). Off: the plugin never changes the context settings. `compaction off` sets it false and `compaction on` clears it. Read from the top level of config.json and from the environment. A value of a 'models' entry is not used here. |
@@ -529,14 +518,15 @@ exact crumbs (level 1, or an `id:a-b` range), not a summary in the agent's own w
 memory tools, so the handbook gives it `bc`, which only reads the store.
 
 When a child ends, Hermes tells the lead's provider (`on_delegation`), and breadcrumbs writes one `worker`
-receipt in the lead's chain: the brief, the report, the refs that each one names (those that open in the
-store), and both session ids. `crumb(RECEIPT, 1)` gives the brief and the report word for word. A `worker`
-receipt is a name, not a copy: it adds no bar to the Gantt chart and spends none of the turn budget.
+receipt in the lead's chain: the refs that the brief and the report name (those that open in the store), both
+session ids, and the head of the brief. The brief and the report themselves stay in `state.db` (the call of
+`delegate_task` and its result). A `worker` receipt is a name, not a copy: it adds no bar to the Gantt chart and
+spends none of the turn budget.
 
 With the dial `family` on (it is off by default), the work of the child also comes into the lead's store. The
-provider reads the rows of the child from `state.db`, exports them as a CAR file, and imports that file as
-**private** crumbs: `crumb(ROOT, level)` opens the child's turns word for word, `crumb_find` finds them, and no
-export and no hive peer sees them. The `worker` receipt then holds the CID of the CAR and the id of ROOT. The hook
+provider reads the rows of the child from `state.db` and adds them as **private** crumbs that point at those rows:
+`crumb(ROOT, level)` opens the child's turns word for word, `crumb_find` finds them, and no export and no hive peer
+sees them. The `worker` receipt then holds the id of ROOT. The hook
 `transform_tool_result` puts one handle line for each child in the result of `delegate_task`, in the entry of that
 child under the key `breadcrumbs`; the result stays valid JSON, and only the entries of children change.
 A result has entries when Hermes runs the call to its end: a call from a subagent, a gateway session with
@@ -601,13 +591,23 @@ Each signal is a file (`ace.log`, `scope.json`) or a crumb (`rcpt`, `sum`) that 
 ## What it does on your machine
 
 - It keeps its data in `$HERMES_HOME/breadcrumbs/`, the store of the active profile.
-- It keeps each user, assistant and tool turn word for word, append-only. Hermes hands a turn to the provider
-  after Hermes has masked secrets in it (Hermes's own scrubber, `_redact_for_provider`). breadcrumbs masks
-  nothing itself, so a secret that the scrubber misses is kept. The context engine keeps the text of the
-  messages that it folds (a tool result and the arguments of a call as plain text). `ingest-hermes` copies the
-  user, assistant and tool rows of `state.db` as Hermes stored them.
-- It keeps the brief and the report of each `delegate_task` child word for word, in one `worker` receipt, as
-  Hermes masked them before it handed them over (`on_delegation`). A secret that the scrubber misses is kept.
+- It keeps no copy of what Hermes keeps. A turn, a tool result or a call that is a row of `state.db` becomes a
+  crumb that holds the spine of the row's text (the CRC32C of each line) and the row's id, and no line of it:
+  `crumb(ID, level)` reads the text from `state.db` (read-only), through Hermes's scrub
+  (`agent.redact.redact_for_egress`), so a key typed into a chat reads masked and is in no file of breadcrumbs.
+  A row that Hermes deletes reads as "(source gone ...)", and its crumb stays. The session end and `sync_turn`
+  read only the rows after the last one that a session crumb covers. Without Hermes importable, nothing of
+  `state.db` is read. A crumb of such a row keeps its role as its title, no word of its text: a view shows
+  the first line as `state.db` gives it. Its words are in Hermes's own full-text index (`messages_fts`), not in
+  `index.db`: `crumb_find` asks that index for them, and the cue words and the zoom count them there.
+- It keeps text of its own only where nothing else holds it: the summaries that a model writes, a turn that
+  Hermes handed over and that `state.db` does not hold, and a message of a request that is in no row (an
+  injected context), each as Hermes masked it. A receipt and a fold keep ids and levels, no text.
+- A store from a release before 0.6.0 holds copies (a store without the file `format`). It opens as it is, and
+  breadcrumbs advises its conversion: in `provider.log`, in `/scope`, and once on the first turn of a chat.
+  `python -m breadcrumbs convert-hermes PROFILE`, with Hermes stopped, drops the copies of the texts that
+  `state.db` holds, and their words in `index.db`, once for each store of that profile. Every id and every crumb
+  stay. It refuses a store that is open anywhere.
 - By default, breadcrumbs makes no network calls. It reads no credential files. It sends no telemetry. A
   slotted provider (see the slot) works as it did before, with its own network calls.
 - It replaces no class and no function of Hermes.
@@ -636,11 +636,11 @@ Each signal is a file (`ace.log`, `scope.json`) or a crumb (`rcpt`, `sum`) that 
   `memory.<name>` in `config.yaml`. `python -m breadcrumbs slot PROFILE` sets `memory.provider` through
   `hermes config set`.
 - The CLI command `ingest-hermes PROFILE` reads that profile's `state.db` (read-only). The memory provider
-  does not read it, except when the dial `family` is on (it is off by default). With the dial on,
+  reads it after each turn, when a session ends and before `/viz` opens (the import into the profile's store), to
+  open a crumb and to search (`messages_fts`), and when the
+  dial `family` is on (it is off by default). With the dial on,
   after a delegation, the provider reads the child's session rows from `state.db`, read-only. It reads only
-  the rows of that child. It writes them, as Hermes stored them, to the child's own store
-  (`$HERMES_HOME/breadcrumbs/children/<child session id>/`) and exports them there as a CAR file. Then it
-  imports that CAR file into the store of this profile as private crumbs. The CAR file stays on the machine.
+  the rows of that child, and adds them to the store of this profile as private crumbs that point at them.
 - The hook `transform_tool_result` returns at once for every tool but `delegate_task`, and for `delegate_task`
   while the dial `family` is off. With the dial on, it reads the result of each `delegate_task` call and adds one
   line to the entry of each child that it kept: the handle of that child's session. It changes nothing else, and
