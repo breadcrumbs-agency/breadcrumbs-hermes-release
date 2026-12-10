@@ -816,7 +816,7 @@ api("harness", {h: HASH.get("h") || ARG.get("h") || ""}).then(showHarness).catch
 // started with the flag for it, and a hand confirms it: the bar is dragged from its start to its end. Nothing is typed.
 const DL_ICON = {shut: '<rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/>',
   open: '<rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 4.6-1.3"/>'};
-let DISCLOSE = {level: 2, name: "handles", default: 2, ceiling: 3, until: null, now: 0, levels: [], log: []}, discloseSkew = 0;
+let DISCLOSE = {level: 2, name: "handles", default: 2, ceiling: 4, until: null, now: 0, levels: [], log: []}, discloseSkew = 0;
 const mmss = n => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
 function discloseLeft() {  // the seconds until the grant of this page runs out (null: it does not)
   return DISCLOSE.until ? Math.max(0, Math.round(DISCLOSE.until - (Date.now() / 1000 + discloseSkew))) : null;
@@ -874,7 +874,7 @@ function discloseShow() {
   const four = d.levels.find(l => l.level === 4), may = !!(four && four.allowed);
   $("disclose-four").hidden = !may || d.level >= 4;
   $("disclose-four-no").hidden = may;
-  $("disclose-four-no").textContent = may ? "" : `Level 4 (private text) is off in this viewer. It takes two keys: start the viewer with ${d.flag || "--disclose 4"} (or ${d.env || "BREADCRUMBS_DISCLOSE"}=4), then slide the bar that shows here.`;
+  $("disclose-four-no").textContent = may ? "" : `Level 4 (private text) is off in this viewer: it was started with a lower ceiling (${d.env || "BREADCRUMBS_DISCLOSE"} or a --disclose flag). Start it without one to get the slide bar.`;
   $("disclose-lock").hidden = d.level <= d.default;
   $("disclose-lock").textContent = "Lock now: back to level " + d.default;
 }
@@ -908,15 +908,15 @@ $("disclose-close").addEventListener("click", () => discloseOpen(false));
 for (const id of ["disclose-lock", "disclose-banner-lock"]) $(id).addEventListener("click", () => discloseAsk(null));
 (function discloseSlide() {  // the bar of level 4. A slide starts at the start: a press at the end of the bar is no slide.
   const bar = $("disclose-slide"), fill = $("disclose-slide-fill");
-  let prev = 0, clean = true, keys = false;
+  let clean = true, keys = false;  // clean: the press began on the thumb at the start (a press on the track, at the end, is no slide)
   const paint = () => { fill.style.width = bar.value + "%"; };
-  const reset = () => { bar.value = 0; prev = 0; clean = true; paint(); };
-  bar.addEventListener("input", () => { const v = +bar.value; if (Math.abs(v - prev) > 25) clean = false; prev = v; paint(); });
+  const reset = () => { bar.value = 0; clean = true; paint(); };
+  bar.addEventListener("input", paint);  // a quick drag jumps many steps between two events: that is still a slide
   bar.addEventListener("keydown", () => { keys = true; });
-  bar.addEventListener("pointerdown", () => { keys = false; });
+  bar.addEventListener("pointerdown", e => { keys = false; clean = e.clientX - bar.getBoundingClientRect().left <= 56 && +bar.value <= 2; });
   bar.addEventListener("change", () => {
-    if (+bar.value >= 98 && clean) { bar.disabled = true; discloseAsk(4, "drag").then(() => { bar.disabled = false; reset(); }); }
-    else if (!keys) reset();  // let go before the end, or a jump: back to the start
+    if (+bar.value >= 98 && (clean || keys)) { bar.disabled = true; discloseAsk(4, "drag").then(() => { bar.disabled = false; reset(); }); }
+    else if (!keys) reset();  // let go before the end, or a press that did not begin on the thumb: back to the start
   });
   bar.addEventListener("blur", reset);
 })();
